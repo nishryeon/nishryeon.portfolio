@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Favourites</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header>
+    <div class="logo">MY PORTFOLIO ♡</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="biodata.html">Biodata</a>
+        <a href="experience.html">Experience</a>
+        <a href="education.html">Education</a>
+        <a href="family.html">Family</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+        <a href="favourites.html">Favourites</a>
+    </nav>
+</header>
+
+
+<!-- PAGE HEADING -->
+<section class="page-heading">
+    <h1>MY FAVOURITES</h1>
+    <p>A little collection of things that I love.</p>
+</section>
+
+
+<!-- TOP 3 FAVOURITE SONGS -->
+<section class="favourites-section">
+
+    <h2>My Top 3 Favourite Songs</h2>
+
+    <p class="music-subtitle">
+        Songs that make my days better.
+    </p>
+
+    <div class="spotify-playlist">
+
+        <!-- SONG 1 -->
+        <div class="spotify-song">
+
+            <span class="song-number">01</span>
+
+            <img src="song1.jpg" alt="Song 1 Cover">
+
+            <div class="song-details">
+                <h3>Fallen Star</h3>
+                <p>The Neighbourhood</p>
+            </div>
+
+            <button class="play-btn"
+                onclick="playSong(this, 'music1.mp3')">
+                ▶
+            </button>
+
+        </div>
+
+
+        <!-- SONG 2 -->
+        <div class="spotify-song">
+
+            <span class="song-number">02</span>
+
+            <img src="song2.jpg" alt="Song 2 Cover">
+
+            <div class="song-details">
+                <h3>Reflections</h3>
+                <p>The Neighbourhood</p>
+            </div>
+
+            <button class="play-btn"
+                onclick="playSong(this, 'music2.mp3')">
+                ▶
+            </button>
+
+        </div>
+
+
+        <!-- SONG 3 -->
+        <div class="spotify-song">
+
+            <span class="song-number">03</span>
+
+            <img src="song3.jpg" alt="Song 3 Cover">
+
+            <div class="song-details">
+                <h3>Daddy Issues</h3>
+                <p>The Neighbourhood</p>
+            </div>
+
+            <button class="play-btn"
+                onclick="playSong(this, 'music3.mp3')">
+                ▶
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FAVOURITE MOVIES -->
+<section class="favourites-section">
+
+    <h2>My Favourite Movies</h2>
+
+    <div class="favourites-grid">
+
+        <div class="favourite-card">
+            <img src="movie1.jpg" alt="Movie 1">
+            <h3>SAW X</h3>
+            <p>My favourite movie.</p>
+        </div>
+
+        <div class="favourite-card">
+            <img src="movie2.jpg" alt="Movie 2">
+            <h3>INSIDIOUS : OUT OF THE FURTHER</h3>
+            <p>Movie I really enjoy watching.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FAVOURITE FOOD -->
+<section class="favourites-section">
+
+    <h2>My Favourite Food</h2>
+
+    <div class="favourites-grid">
+
+        <div class="favourite-card">
+            <img src="food1.jpg" alt="Favourite Food">
+            <h3>Pizza</h3>
+            <p>One of my favourite dishes.</p>
+        </div>
+
+        <div class="favourite-card">
+            <img src="food2.jpg" alt="Favourite Food">
+            <h3>Desserts</h3>
+            <p>A food that I never get tired of.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FAVOURITE COLOURS -->
+<section class="favourites-section">
+
+    <h2>My Favourite Colours</h2>
+
+    <div class="colour-grid">
+
+        <div class="colour-card">
+            <div class="colour-box brown"></div>
+            <h3>Brown</h3>
+        </div>
+
+        <div class="colour-card">
+            <div class="colour-box black"></div>
+            <h3>Black</h3>
+        </div>
+
+        <div class="colour-card">
+            <div class="colour-box beige"></div>
+            <h3>Beige</h3>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FAVOURITE HOBBIES -->
+<section class="favourites-section">
+
+    <h2>My Favourite Hobbies</h2>
+
+    <div class="hobby-list">
+
+        <div class="hobby-card">
+            <h3>Listening to Music</h3>
+            <p>I enjoy listening to music during my free time.</p>
+        </div>
+
+        <div class="hobby-card">
+            <h3>Watching Movies</h3>
+            <p>Watching movies helps me relax and enjoy my time.</p>
+        </div>
+
+        <div class="hobby-card">
+            <h3>Travelling</h3>
+            <p>I love exploring new places and creating memories.</p>
+        </div>
+
+        <div class="hobby-card">
+            <h3>Photography</h3>
+            <p>I enjoy capturing beautiful moments and memories.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CLOSING MESSAGE -->
+<section class="favourites-message">
+
+    <h2>Little Things I Love</h2>
+
+    <p>
+        Everyone has their own favourite things that make life
+        more meaningful. These are some of the little things
+        that bring happiness into my everyday life.
+    </p>
+
+    <h3>♡ Thank you for visiting my page ♡</h3>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+    <p> My Personal Website</p>
+    <p>Designed with love ♡</p>
+</footer>
+
+
+<!-- MUSIC PLAYER JAVASCRIPT -->
+<script>
+
+let currentAudio = null;
+let currentButton = null;
+
+function playSong(button, songFile) {
+
+    // Pause or resume the current song
+    if (currentButton === button && currentAudio) {
+
+        if (!currentAudio.paused) {
+            currentAudio.pause();
+        } else {
+            currentAudio.play().catch(() => {
+                alert("Unable to play this song. Please check your MP3 file.");
+            });
+        }
+
+        return;
+    }
+
+    // Stop previous song
+    if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+    }
+
+    if (currentButton) {
+        currentButton.innerHTML = "▶";
+        currentButton.classList.remove("playing");
+    }
+
+    // Play selected song
+    currentAudio = new Audio(songFile);
+    currentButton = button;
+
+    button.innerHTML = "Ⅱ";
+    button.classList.add("playing");
+
+    currentAudio.play().catch(() => {
+        button.innerHTML = "▶";
+        button.classList.remove("playing");
+        alert("Unable to play this song. Please check your MP3 file.");
+    });
+
+    // Reset button when song ends
+    currentAudio.onended = function() {
+        button.innerHTML = "▶";
+        button.classList.remove("playing");
+    };
+
+    // Reset button when song pauses
+    currentAudio.onpause = function() {
+        button.innerHTML = "▶";
+        button.classList.remove("playing");
+    };
+
+}
+
+</script>
+
+</body>
+</html>
+
+
+
